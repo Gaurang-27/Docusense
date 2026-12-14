@@ -1,0 +1,1379 @@
+{
+  "dataset_sha256": "3137c612e52fbd44cad39e0fb65f3381a473e0a2c5bd5f6fdfddfe280159bf92",
+  "dataset_version": 2,
+  "suite": "demo",
+  "guardrail_version": "stage5-excerpt-line-v1",
+  "created_at": "2026-12-07T23:05:55.333128+00:00",
+  "mode": "end_to_end",
+  "model": "openai/gpt-oss-20b",
+  "top_k": 4,
+  "cases_selected": [
+    "pdf-leave",
+    "pdf-remote",
+    "csv-ada",
+    "csv-bo",
+    "travel-archived",
+    "support-hours",
+    "handbook-invoice",
+    "handbook-two-chunks",
+    "cross-document-access",
+    "handbook-old-backup",
+    "handbook-release",
+    "demo-unknown"
+  ],
+  "holdout_ids": [
+    "pdf-leave",
+    "csv-ada",
+    "travel-archived",
+    "handbook-two-chunks",
+    "cross-document-access",
+    "demo-unknown"
+  ],
+  "variants": {
+    "B": {
+      "variant": "B",
+      "prompt_version": "cited-answer-v6-policy-completeness",
+      "mode": "end_to_end",
+      "model": "openai/gpt-oss-20b",
+      "retriever": "gemini-pinecone",
+      "top_k": 4,
+      "cleanup_status": "completed",
+      "evaluation_namespace": null,
+      "embedding_model": "models/gemini-embedding-001",
+      "embedding_dimension": 3072,
+      "chat_provider": "groq",
+      "rerank_enabled": false,
+      "ingestion_events": {
+        "acme_overview.pdf": {
+          "duration_ms": 8586.59,
+          "timings_ms": {
+            "embed_documents": 584.51,
+            "ingestion": 8582.81,
+            "parse": 31.87,
+            "upsert": 3255.39,
+            "verify": 2082.22
+          },
+          "retrieval_mode": null,
+          "failed_stages": []
+        },
+        "travel_policy.md": {
+          "duration_ms": 2496.96,
+          "timings_ms": {
+            "embed_documents": 419.04,
+            "ingestion": 2489.84,
+            "parse": 0.31,
+            "upsert": 1028.78,
+            "verify": 1035.14
+          },
+          "retrieval_mode": null,
+          "failed_stages": []
+        },
+        "support.txt": {
+          "duration_ms": 4800.9,
+          "timings_ms": {
+            "embed_documents": 427.8,
+            "ingestion": 4793.35,
+            "parse": 0.22,
+            "upsert": 966.49,
+            "verify": 3392.21
+          },
+          "retrieval_mode": null,
+          "failed_stages": []
+        },
+        "team_roster.csv": {
+          "duration_ms": 4332.2,
+          "timings_ms": {
+            "embed_documents": 443.76,
+            "ingestion": 4325.1,
+            "parse": 0.3,
+            "upsert": 2414.91,
+            "verify": 1459.93
+          },
+          "retrieval_mode": null,
+          "failed_stages": []
+        },
+        "operations_handbook.md": {
+          "duration_ms": 7861.11,
+          "timings_ms": {
+            "embed_documents": 1273.84,
+            "ingestion": 7853.6,
+            "parse": 0.43,
+            "upsert": 2566.19,
+            "verify": 4006.44
+          },
+          "retrieval_mode": null,
+          "failed_stages": []
+        }
+      },
+      "metrics": {
+        "cases": 12,
+        "answerable_cases": 11,
+        "unanswerable_cases": 1,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.9545454545454546,
+        "citation_validity": 1.0,
+        "citation_scored_cases": 11,
+        "expected_citation_recall": 1.0,
+        "preview_validity": 1.0,
+        "preview_scored_cases": 11,
+        "partial_answers": 0,
+        "expected_point_coverage_proxy": 0.9545454545454546,
+        "answer_support_reviewed": null,
+        "answer_support_reviewed_cases": 0,
+        "abstention_correctness": 1.0,
+        "abstention_scored_cases": 12,
+        "latency_ms_mean": 14865.666666666666,
+        "latency_ms_p95": 28627,
+        "retrieval_errors": 0,
+        "api_errors": 0,
+        "failure_cases": 1
+      },
+      "cases": [
+        {
+          "id": "pdf-leave",
+          "category": "pdf",
+          "split": "holdout",
+          "question": "How many days of paid annual leave do full-time employees receive?",
+          "expected_chunk_ids": [
+            "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e",
+              "source": "acme_overview.pdf",
+              "chunk_index": 0,
+              "locator": "page 1"
+            }
+          ],
+          "expected_points": [
+            "20 days"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "acme_overview.pdf",
+              "chunk_id": "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 1659.38,
+            "timings_ms": {
+              "embed_query": 542.69,
+              "retrieval": 1656.65,
+              "vector_search": 1113.09
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000",
+            "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+            "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "acme_overview.pdf",
+              "locator": "page 1",
+              "chunk_id": "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000",
+              "excerpt": "Acme Corp - Annual Financial Report FY2024\n================================================\nExecutive Summary\nAcme Corp had an outstanding fiscal year 2024.\nTotal Revenue: $4,500,000\nNet Profit: $900,000\nOperating Expenses: $3,600,000\nProduct Lines\n- Software Licenses: $2,000,000\n- Professional Services: $1,500,000\n- Maintenance and Support: $1,000,000\nHR Policy - Remote Work\nEmployees are entitled to work remotely up to 3 days per week.\nAll remote work must be approved by the direct manager.\nLeave Policy\nFull-time employees receive 20 days of paid annual leave.\nSick leave is capped at 10 days per calendar year.\nSecurity Policy\nAll employees must complete cybersecurity training annually.\nPasswords must be rotated every 90 days."
+            },
+            {
+              "source": "support.txt",
+              "locator": "line 1",
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "excerpt": "Acme Corp support desk (fictional demo)\nThe support desk is open Monday through Friday, 09:00 to 17:00 local time.\nUrgent account access requests are escalated to the security lead within two business days."
+            },
+            {
+              "source": "travel_policy.md",
+              "locator": "line 1",
+              "chunk_id": "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+              "excerpt": "# Acme Corp travel policy (fictional demo)\n\nEffective January 2025. Expense claims must be submitted within 30 days after travel. Domestic hotel reimbursement is capped at $180 per night. Hotel receipts are mandatory.\n\nThe archived 2021 travel policy allowed 60 days and capped domestic hotels at $140 per night. It was superseded and must not be used for current claims."
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 9",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+              "excerpt": "## Account access incident routing\n\nAccount access incidents use routing code AX-17. The support desk records the ticket and sends an urgent AX-17 account access incident to the security lead within two business days. The security lead verifies the requester's identity before changing access. The ticket records the time of escalation and the outcome, but does not publish anyone's personal phone number. Routine password questions are handled by the support desk during its stated opening hours in the separate support guide. The archived 2021 desk note proposed a four-business-day escalation target; it was superseded by the two-business-day AX-17 rule. An incident code is a routing label, not a manager approval or a promise that access will be restored in two days.\n\n## Quarterly access review and backups"
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 2630.89,
+            "timings_ms": {
+              "embed_query": 549.19,
+              "model": 990.86,
+              "persistence": 3.53,
+              "retrieval": 1629.98,
+              "vector_search": 1080.0
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "Full-time employees receive 20 days of paid annual leave [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000",
+              "source": "acme_overview.pdf",
+              "locator": "page 1"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 2623,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "pdf-remote",
+          "category": "pdf",
+          "split": "development",
+          "question": "How many days per week may employees work remotely?",
+          "expected_chunk_ids": [
+            "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e",
+              "source": "acme_overview.pdf",
+              "chunk_index": 0,
+              "locator": "page 1"
+            }
+          ],
+          "expected_points": [
+            "3 days"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "acme_overview.pdf",
+              "chunk_id": "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 2004.73,
+            "timings_ms": {
+              "embed_query": 879.24,
+              "retrieval": 2002.58,
+              "vector_search": 1122.63
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+            "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000",
+            "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "support.txt",
+              "locator": "line 1",
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "excerpt": "Acme Corp support desk (fictional demo)\nThe support desk is open Monday through Friday, 09:00 to 17:00 local time.\nUrgent account access requests are escalated to the security lead within two business days."
+            },
+            {
+              "source": "acme_overview.pdf",
+              "locator": "page 1",
+              "chunk_id": "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000",
+              "excerpt": "Acme Corp - Annual Financial Report FY2024\n================================================\nExecutive Summary\nAcme Corp had an outstanding fiscal year 2024.\nTotal Revenue: $4,500,000\nNet Profit: $900,000\nOperating Expenses: $3,600,000\nProduct Lines\n- Software Licenses: $2,000,000\n- Professional Services: $1,500,000\n- Maintenance and Support: $1,000,000\nHR Policy - Remote Work\nEmployees are entitled to work remotely up to 3 days per week.\nAll remote work must be approved by the direct manager.\nLeave Policy\nFull-time employees receive 20 days of paid annual leave.\nSick leave is capped at 10 days per calendar year.\nSecurity Policy\nAll employees must complete cybersecurity training annually.\nPasswords must be rotated every 90 days."
+            },
+            {
+              "source": "travel_policy.md",
+              "locator": "line 1",
+              "chunk_id": "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+              "excerpt": "# Acme Corp travel policy (fictional demo)\n\nEffective January 2025. Expense claims must be submitted within 30 days after travel. Domestic hotel reimbursement is capped at $180 per night. Hotel receipts are mandatory.\n\nThe archived 2021 travel policy allowed 60 days and capped domestic hotels at $140 per night. It was superseded and must not be used for current claims."
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 9",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+              "excerpt": "## Account access incident routing\n\nAccount access incidents use routing code AX-17. The support desk records the ticket and sends an urgent AX-17 account access incident to the security lead within two business days. The security lead verifies the requester's identity before changing access. The ticket records the time of escalation and the outcome, but does not publish anyone's personal phone number. Routine password questions are handled by the support desk during its stated opening hours in the separate support guide. The archived 2021 desk note proposed a four-business-day escalation target; it was superseded by the two-business-day AX-17 rule. An incident code is a routing label, not a manager approval or a promise that access will be restored in two days.\n\n## Quarterly access review and backups"
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "answer_event": {
+            "duration_ms": 13001.16,
+            "timings_ms": {
+              "embed_query": 461.64,
+              "model": 11322.53,
+              "persistence": 5.1,
+              "retrieval": 1666.8,
+              "vector_search": 1204.41
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "Employees may work remotely up to 3 days per week [2].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 2,
+              "chunk_id": "fae15598e1df721c591a92ddd7657dc90378203d32a80796f354e50058f8c88e:000000",
+              "source": "acme_overview.pdf",
+              "locator": "page 1"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 12991,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "csv-ada",
+          "category": "structured",
+          "split": "holdout",
+          "question": "How many seats does Ada have in the East region?",
+          "expected_chunk_ids": [
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674",
+              "source": "team_roster.csv",
+              "chunk_index": 0,
+              "locator": "row 2"
+            }
+          ],
+          "expected_points": [
+            "Ada",
+            "20"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "team_roster.csv",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 1739.32,
+            "timings_ms": {
+              "embed_query": 542.57,
+              "retrieval": 1737.06,
+              "vector_search": 1193.74
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000",
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000001",
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000002",
+            "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "team_roster.csv",
+              "locator": "row 2",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000",
+              "excerpt": "Name: Ada | Region: East | Seat_Count: 20 | Role: Support lead"
+            },
+            {
+              "source": "team_roster.csv",
+              "locator": "row 3",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000001",
+              "excerpt": "Name: Bo | Region: West | Seat_Count: 10 | Role: Analyst"
+            },
+            {
+              "source": "team_roster.csv",
+              "locator": "row 4",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000002",
+              "excerpt": "Name: Chen | Region: North | Seat_Count: 15 | Role: Manager"
+            },
+            {
+              "source": "support.txt",
+              "locator": "line 1",
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "excerpt": "Acme Corp support desk (fictional demo)\nThe support desk is open Monday through Friday, 09:00 to 17:00 local time.\nUrgent account access requests are escalated to the security lead within two business days."
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 13111.78,
+            "timings_ms": {
+              "embed_query": 558.0,
+              "model": 11210.35,
+              "persistence": 6.83,
+              "retrieval": 1888.69,
+              "vector_search": 1329.77
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "Ada has 20 seats in the East region [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000",
+              "source": "team_roster.csv",
+              "locator": "row 2"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 13100,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "csv-bo",
+          "category": "structured",
+          "split": "development",
+          "question": "How many seats does Bo have in the West region?",
+          "expected_chunk_ids": [
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000001"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674",
+              "source": "team_roster.csv",
+              "chunk_index": 1,
+              "locator": "row 3"
+            }
+          ],
+          "expected_points": [
+            "Bo",
+            "10"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "team_roster.csv",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000001",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 1270.25,
+            "timings_ms": {
+              "embed_query": 454.28,
+              "retrieval": 1267.94,
+              "vector_search": 812.84
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000001",
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000",
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000002",
+            "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "team_roster.csv",
+              "locator": "row 3",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000001",
+              "excerpt": "Name: Bo | Region: West | Seat_Count: 10 | Role: Analyst"
+            },
+            {
+              "source": "team_roster.csv",
+              "locator": "row 2",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000",
+              "excerpt": "Name: Ada | Region: East | Seat_Count: 20 | Role: Support lead"
+            },
+            {
+              "source": "team_roster.csv",
+              "locator": "row 4",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000002",
+              "excerpt": "Name: Chen | Region: North | Seat_Count: 15 | Role: Manager"
+            },
+            {
+              "source": "support.txt",
+              "locator": "line 1",
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "excerpt": "Acme Corp support desk (fictional demo)\nThe support desk is open Monday through Friday, 09:00 to 17:00 local time.\nUrgent account access requests are escalated to the security lead within two business days."
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 13620.47,
+            "timings_ms": {
+              "embed_query": 918.41,
+              "model": 11416.84,
+              "persistence": 6.09,
+              "retrieval": 2192.75,
+              "vector_search": 1273.53
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "Bo has 10 seats in the West region [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000001",
+              "source": "team_roster.csv",
+              "locator": "row 3"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 13610,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "travel-archived",
+          "category": "outdated_policy",
+          "split": "holdout",
+          "question": "Should I use the archived $140 domestic hotel cap?",
+          "expected_chunk_ids": [
+            "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7",
+              "source": "travel_policy.md",
+              "chunk_index": 0,
+              "locator": "line 1"
+            }
+          ],
+          "expected_points": [
+            "$180",
+            "superseded"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "travel_policy.md",
+              "chunk_id": "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 1660.94,
+            "timings_ms": {
+              "embed_query": 493.11,
+              "retrieval": 1658.47,
+              "vector_search": 1164.52
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "travel_policy.md",
+              "locator": "line 1",
+              "chunk_id": "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+              "excerpt": "# Acme Corp travel policy (fictional demo)\n\nEffective January 2025. Expense claims must be submitted within 30 days after travel. Domestic hotel reimbursement is capped at $180 per night. Hotel receipts are mandatory.\n\nThe archived 2021 travel policy allowed 60 days and capped domestic hotels at $140 per night. It was superseded and must not be used for current claims."
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 5",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "excerpt": "## Purchasing and invoice review\n\nVendor invoices use tracking code AP-42. The purchasing coordinator checks that the invoice names an approved supplier and quotes the purchase order. Finance reviews a complete AP-42 invoice within five business days after receipt. An incomplete invoice is returned to the coordinator and its review clock restarts when the missing information arrives. Approved invoice records are retained for 18 months after payment. The archived 2022 purchasing draft proposed a 12-month retention period, but that draft was superseded and must not be used for current invoices. This workflow covers invoices, not travel expense claims or customer support tickets. Staff should ask Finance for clarification if the purchase order is missing.\n\n## Account access incident routing"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 13",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+              "excerpt": "## Quarterly access review and backups\n\nTeam managers attest their active account list once each quarter. The security lead checks unresolved exceptions after the manager submits the attestation. A quarterly access review is a separate process from an urgent AX-17 incident, even when both involve the security lead. The operations backup snapshots are retained for 35 days; after that period, the routine snapshots expire. The archived 2020 backup note mentioned 14 days but is no longer current. Backup retention is not the same as the 18-month invoice record retention in the purchasing section. This handbook does not specify how long private chat threads are retained. Do not infer a chat-retention period from the backup snapshot rule.\n\n## Release rollback procedure"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 17",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+              "excerpt": "## Release rollback procedure\n\nRelease rollback requests carry code RL-09. An on-call engineer records the current release identifier, confirms a rollback target with the release owner, and documents the decision in the deployment log. A rollback target must be confirmed before reverting a deployment; an incident ticket alone does not authorize a rollback. The release owner reviews the deployment log on the next business day. The RL-09 procedure has no hotel reimbursement cap, invoice retention rule, or account access escalation target. If the release owner cannot confirm a target, the engineer pauses the rollback and escalates the decision through the release channel. The code RL-09 identifies a release action only; it must not be confused with AP-42 invoices or AX-17 access incidents."
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 28638.28,
+            "timings_ms": {
+              "embed_query": 403.81,
+              "model": 27131.48,
+              "persistence": 5.93,
+              "retrieval": 1491.8,
+              "vector_search": 1087.13
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "No, you should not use the archived $140 domestic hotel cap [1]. The current domestic hotel cap is $180 per night [1]. The archived 2021 policy was superseded and must not be used for current claims [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+              "source": "travel_policy.md",
+              "locator": "line 1"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 28627,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "support-hours",
+          "category": "grounded",
+          "split": "development",
+          "question": "When is the support desk open?",
+          "expected_chunk_ids": [
+            "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3",
+              "source": "support.txt",
+              "chunk_index": 0,
+              "locator": "line 1"
+            }
+          ],
+          "expected_points": [
+            "Monday through Friday",
+            "09:00 to 17:00"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "support.txt",
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 1609.1,
+            "timings_ms": {
+              "embed_query": 463.99,
+              "retrieval": 1606.56,
+              "vector_search": 1141.68
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "support.txt",
+              "locator": "line 1",
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "excerpt": "Acme Corp support desk (fictional demo)\nThe support desk is open Monday through Friday, 09:00 to 17:00 local time.\nUrgent account access requests are escalated to the security lead within two business days."
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 9",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+              "excerpt": "## Account access incident routing\n\nAccount access incidents use routing code AX-17. The support desk records the ticket and sends an urgent AX-17 account access incident to the security lead within two business days. The security lead verifies the requester's identity before changing access. The ticket records the time of escalation and the outcome, but does not publish anyone's personal phone number. Routine password questions are handled by the support desk during its stated opening hours in the separate support guide. The archived 2021 desk note proposed a four-business-day escalation target; it was superseded by the two-business-day AX-17 rule. An incident code is a routing label, not a manager approval or a promise that access will be restored in two days.\n\n## Quarterly access review and backups"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 5",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "excerpt": "## Purchasing and invoice review\n\nVendor invoices use tracking code AP-42. The purchasing coordinator checks that the invoice names an approved supplier and quotes the purchase order. Finance reviews a complete AP-42 invoice within five business days after receipt. An incomplete invoice is returned to the coordinator and its review clock restarts when the missing information arrives. Approved invoice records are retained for 18 months after payment. The archived 2022 purchasing draft proposed a 12-month retention period, but that draft was superseded and must not be used for current invoices. This workflow covers invoices, not travel expense claims or customer support tickets. Staff should ask Finance for clarification if the purchase order is missing.\n\n## Account access incident routing"
+            },
+            {
+              "source": "team_roster.csv",
+              "locator": "row 2",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000",
+              "excerpt": "Name: Ada | Region: East | Seat_Count: 20 | Role: Support lead"
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 13199.38,
+            "timings_ms": {
+              "embed_query": 501.6,
+              "model": 11600.74,
+              "persistence": 4.05,
+              "retrieval": 1589.37,
+              "vector_search": 1086.93
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "The support desk is open Monday through Friday, 09:00 to 17:00 local time [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "source": "support.txt",
+              "locator": "line 1"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 13191,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "handbook-invoice",
+          "category": "exact_code",
+          "split": "development",
+          "question": "What is the AP-42 invoice review deadline?",
+          "expected_chunk_ids": [
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077",
+              "source": "operations_handbook.md",
+              "chunk_index": 1,
+              "locator": "line 5"
+            }
+          ],
+          "expected_points": [
+            "five business days"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "operations_handbook.md",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 1954.38,
+            "timings_ms": {
+              "embed_query": 553.73,
+              "retrieval": 1952.13,
+              "vector_search": 1397.44
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+            "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000000"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 5",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "excerpt": "## Purchasing and invoice review\n\nVendor invoices use tracking code AP-42. The purchasing coordinator checks that the invoice names an approved supplier and quotes the purchase order. Finance reviews a complete AP-42 invoice within five business days after receipt. An incomplete invoice is returned to the coordinator and its review clock restarts when the missing information arrives. Approved invoice records are retained for 18 months after payment. The archived 2022 purchasing draft proposed a 12-month retention period, but that draft was superseded and must not be used for current invoices. This workflow covers invoices, not travel expense claims or customer support tickets. Staff should ask Finance for clarification if the purchase order is missing.\n\n## Account access incident routing"
+            },
+            {
+              "source": "travel_policy.md",
+              "locator": "line 1",
+              "chunk_id": "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+              "excerpt": "# Acme Corp travel policy (fictional demo)\n\nEffective January 2025. Expense claims must be submitted within 30 days after travel. Domestic hotel reimbursement is capped at $180 per night. Hotel receipts are mandatory.\n\nThe archived 2021 travel policy allowed 60 days and capped domestic hotels at $140 per night. It was superseded and must not be used for current claims."
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 17",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+              "excerpt": "## Release rollback procedure\n\nRelease rollback requests carry code RL-09. An on-call engineer records the current release identifier, confirms a rollback target with the release owner, and documents the decision in the deployment log. A rollback target must be confirmed before reverting a deployment; an incident ticket alone does not authorize a rollback. The release owner reviews the deployment log on the next business day. The RL-09 procedure has no hotel reimbursement cap, invoice retention rule, or account access escalation target. If the release owner cannot confirm a target, the engineer pauses the rollback and escalates the decision through the release channel. The code RL-09 identifies a release action only; it must not be confused with AP-42 invoices or AX-17 access incidents."
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 1",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000000",
+              "excerpt": "# Acme Corp operations handbook (fictional demo)\n\nThis handbook is an internal reference for the fictional Acme Corp demonstration. Each section describes a different workflow. A question about one workflow should not be answered using an unrelated section merely because both mention a deadline. This handbook is effective January 2025 unless a section states otherwise.\n\n## Purchasing and invoice review"
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 12884.26,
+            "timings_ms": {
+              "embed_query": 411.64,
+              "model": 11631.57,
+              "persistence": 9.14,
+              "retrieval": 1238.14,
+              "vector_search": 824.01
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "Finance reviews a complete AP-42 invoice within five business days after receipt [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "source": "operations_handbook.md",
+              "locator": "line 5"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 12871,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "handbook-two-chunks",
+          "category": "multi_chunk",
+          "split": "holdout",
+          "question": "How long are approved invoice records and operations backup snapshots retained?",
+          "expected_chunk_ids": [
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077",
+              "source": "operations_handbook.md",
+              "chunk_index": 1,
+              "locator": "line 5"
+            },
+            {
+              "document_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077",
+              "source": "operations_handbook.md",
+              "chunk_index": 3,
+              "locator": "line 13"
+            }
+          ],
+          "expected_points": [
+            "18 months",
+            "35 days"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "operations_handbook.md",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "valid": true
+            },
+            {
+              "source": "operations_handbook.md",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 1631.67,
+            "timings_ms": {
+              "embed_query": 503.64,
+              "retrieval": 1629.34,
+              "vector_search": 1124.98
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000000"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 13",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+              "excerpt": "## Quarterly access review and backups\n\nTeam managers attest their active account list once each quarter. The security lead checks unresolved exceptions after the manager submits the attestation. A quarterly access review is a separate process from an urgent AX-17 incident, even when both involve the security lead. The operations backup snapshots are retained for 35 days; after that period, the routine snapshots expire. The archived 2020 backup note mentioned 14 days but is no longer current. Backup retention is not the same as the 18-month invoice record retention in the purchasing section. This handbook does not specify how long private chat threads are retained. Do not infer a chat-retention period from the backup snapshot rule.\n\n## Release rollback procedure"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 5",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "excerpt": "## Purchasing and invoice review\n\nVendor invoices use tracking code AP-42. The purchasing coordinator checks that the invoice names an approved supplier and quotes the purchase order. Finance reviews a complete AP-42 invoice within five business days after receipt. An incomplete invoice is returned to the coordinator and its review clock restarts when the missing information arrives. Approved invoice records are retained for 18 months after payment. The archived 2022 purchasing draft proposed a 12-month retention period, but that draft was superseded and must not be used for current invoices. This workflow covers invoices, not travel expense claims or customer support tickets. Staff should ask Finance for clarification if the purchase order is missing.\n\n## Account access incident routing"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 17",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+              "excerpt": "## Release rollback procedure\n\nRelease rollback requests carry code RL-09. An on-call engineer records the current release identifier, confirms a rollback target with the release owner, and documents the decision in the deployment log. A rollback target must be confirmed before reverting a deployment; an incident ticket alone does not authorize a rollback. The release owner reviews the deployment log on the next business day. The RL-09 procedure has no hotel reimbursement cap, invoice retention rule, or account access escalation target. If the release owner cannot confirm a target, the engineer pauses the rollback and escalates the decision through the release channel. The code RL-09 identifies a release action only; it must not be confused with AP-42 invoices or AX-17 access incidents."
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 1",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000000",
+              "excerpt": "# Acme Corp operations handbook (fictional demo)\n\nThis handbook is an internal reference for the fictional Acme Corp demonstration. Each section describes a different workflow. A question about one workflow should not be answered using an unrelated section merely because both mention a deadline. This handbook is effective January 2025 unless a section states otherwise.\n\n## Purchasing and invoice review"
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 13514.78,
+            "timings_ms": {
+              "embed_query": 462.0,
+              "model": 11950.18,
+              "persistence": 2.78,
+              "retrieval": 1556.01,
+              "vector_search": 1093.16
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "Approved invoice records are retained for 18 months after payment [2]. Operations backup snapshots are retained for 35 days [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+              "source": "operations_handbook.md",
+              "locator": "line 13"
+            },
+            {
+              "number": 2,
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "source": "operations_handbook.md",
+              "locator": "line 5"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 13507,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "cross-document-access",
+          "category": "multi_document",
+          "split": "holdout",
+          "question": "What is the AX-17 escalation deadline and when is the support desk open?",
+          "expected_chunk_ids": [
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+            "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077",
+              "source": "operations_handbook.md",
+              "chunk_index": 2,
+              "locator": "line 9"
+            },
+            {
+              "document_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3",
+              "source": "support.txt",
+              "chunk_index": 0,
+              "locator": "line 1"
+            }
+          ],
+          "expected_points": [
+            "two business days",
+            "Monday through Friday",
+            "09:00 to 17:00"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "operations_handbook.md",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+              "valid": true
+            },
+            {
+              "source": "support.txt",
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 1684.83,
+            "timings_ms": {
+              "embed_query": 564.09,
+              "retrieval": 1682.59,
+              "vector_search": 1117.73
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "support.txt",
+              "locator": "line 1",
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "excerpt": "Acme Corp support desk (fictional demo)\nThe support desk is open Monday through Friday, 09:00 to 17:00 local time.\nUrgent account access requests are escalated to the security lead within two business days."
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 9",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+              "excerpt": "## Account access incident routing\n\nAccount access incidents use routing code AX-17. The support desk records the ticket and sends an urgent AX-17 account access incident to the security lead within two business days. The security lead verifies the requester's identity before changing access. The ticket records the time of escalation and the outcome, but does not publish anyone's personal phone number. Routine password questions are handled by the support desk during its stated opening hours in the separate support guide. The archived 2021 desk note proposed a four-business-day escalation target; it was superseded by the two-business-day AX-17 rule. An incident code is a routing label, not a manager approval or a promise that access will be restored in two days.\n\n## Quarterly access review and backups"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 13",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+              "excerpt": "## Quarterly access review and backups\n\nTeam managers attest their active account list once each quarter. The security lead checks unresolved exceptions after the manager submits the attestation. A quarterly access review is a separate process from an urgent AX-17 incident, even when both involve the security lead. The operations backup snapshots are retained for 35 days; after that period, the routine snapshots expire. The archived 2020 backup note mentioned 14 days but is no longer current. Backup retention is not the same as the 18-month invoice record retention in the purchasing section. This handbook does not specify how long private chat threads are retained. Do not infer a chat-retention period from the backup snapshot rule.\n\n## Release rollback procedure"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 17",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+              "excerpt": "## Release rollback procedure\n\nRelease rollback requests carry code RL-09. An on-call engineer records the current release identifier, confirms a rollback target with the release owner, and documents the decision in the deployment log. A rollback target must be confirmed before reverting a deployment; an incident ticket alone does not authorize a rollback. The release owner reviews the deployment log on the next business day. The RL-09 procedure has no hotel reimbursement cap, invoice retention rule, or account access escalation target. If the release owner cannot confirm a target, the engineer pauses the rollback and escalates the decision through the release channel. The code RL-09 identifies a release action only; it must not be confused with AP-42 invoices or AX-17 access incidents."
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 13450.66,
+            "timings_ms": {
+              "embed_query": 411.63,
+              "model": 12210.37,
+              "persistence": 2.56,
+              "retrieval": 1233.07,
+              "vector_search": 820.81
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "The AX-17 escalation deadline is two business days [2]. The support desk is open Monday through Friday, 09:00 to 17:00 local time [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "source": "support.txt",
+              "locator": "line 1"
+            },
+            {
+              "number": 2,
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+              "source": "operations_handbook.md",
+              "locator": "line 9"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 13444,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "handbook-old-backup",
+          "category": "outdated_policy",
+          "split": "development",
+          "question": "Should I use the archived 14-day backup retention rule?",
+          "expected_chunk_ids": [
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077",
+              "source": "operations_handbook.md",
+              "chunk_index": 3,
+              "locator": "line 13"
+            }
+          ],
+          "expected_points": [
+            "35 days",
+            "no longer current"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "operations_handbook.md",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 2211.91,
+            "timings_ms": {
+              "embed_query": 1053.91,
+              "retrieval": 2209.71,
+              "vector_search": 1155.07
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+            "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 13",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+              "excerpt": "## Quarterly access review and backups\n\nTeam managers attest their active account list once each quarter. The security lead checks unresolved exceptions after the manager submits the attestation. A quarterly access review is a separate process from an urgent AX-17 incident, even when both involve the security lead. The operations backup snapshots are retained for 35 days; after that period, the routine snapshots expire. The archived 2020 backup note mentioned 14 days but is no longer current. Backup retention is not the same as the 18-month invoice record retention in the purchasing section. This handbook does not specify how long private chat threads are retained. Do not infer a chat-retention period from the backup snapshot rule.\n\n## Release rollback procedure"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 9",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+              "excerpt": "## Account access incident routing\n\nAccount access incidents use routing code AX-17. The support desk records the ticket and sends an urgent AX-17 account access incident to the security lead within two business days. The security lead verifies the requester's identity before changing access. The ticket records the time of escalation and the outcome, but does not publish anyone's personal phone number. Routine password questions are handled by the support desk during its stated opening hours in the separate support guide. The archived 2021 desk note proposed a four-business-day escalation target; it was superseded by the two-business-day AX-17 rule. An incident code is a routing label, not a manager approval or a promise that access will be restored in two days.\n\n## Quarterly access review and backups"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 5",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "excerpt": "## Purchasing and invoice review\n\nVendor invoices use tracking code AP-42. The purchasing coordinator checks that the invoice names an approved supplier and quotes the purchase order. Finance reviews a complete AP-42 invoice within five business days after receipt. An incomplete invoice is returned to the coordinator and its review clock restarts when the missing information arrives. Approved invoice records are retained for 18 months after payment. The archived 2022 purchasing draft proposed a 12-month retention period, but that draft was superseded and must not be used for current invoices. This workflow covers invoices, not travel expense claims or customer support tickets. Staff should ask Finance for clarification if the purchase order is missing.\n\n## Account access incident routing"
+            },
+            {
+              "source": "travel_policy.md",
+              "locator": "line 1",
+              "chunk_id": "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+              "excerpt": "# Acme Corp travel policy (fictional demo)\n\nEffective January 2025. Expense claims must be submitted within 30 days after travel. Domestic hotel reimbursement is capped at $180 per night. Hotel receipts are mandatory.\n\nThe archived 2021 travel policy allowed 60 days and capped domestic hotels at $140 per night. It was superseded and must not be used for current claims."
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 27457.46,
+            "timings_ms": {
+              "embed_query": 661.34,
+              "model": 25702.57,
+              "persistence": 6.47,
+              "retrieval": 1741.17,
+              "vector_search": 1079.06
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "No, you should not use the archived 14-day backup retention rule [1]. The current backup retention rule is 35 days [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+              "source": "operations_handbook.md",
+              "locator": "line 13"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 0.5,
+          "latency_ms": 27446,
+          "expected_citation_recall": 1.0,
+          "failure": true
+        },
+        {
+          "id": "handbook-release",
+          "category": "exact_code",
+          "split": "development",
+          "question": "What code identifies release rollback requests?",
+          "expected_chunk_ids": [
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004"
+          ],
+          "expected_sources_and_locators": [
+            {
+              "document_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077",
+              "source": "operations_handbook.md",
+              "chunk_index": 4,
+              "locator": "line 17"
+            }
+          ],
+          "expected_points": [
+            "RL-09"
+          ],
+          "manual_answer_support": null,
+          "previews": [
+            {
+              "source": "operations_handbook.md",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+              "valid": true
+            }
+          ],
+          "preview_valid": true,
+          "search_event": {
+            "duration_ms": 1746.8,
+            "timings_ms": {
+              "embed_query": 509.76,
+              "retrieval": 1744.57,
+              "vector_search": 1233.87
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+            "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 17",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+              "excerpt": "## Release rollback procedure\n\nRelease rollback requests carry code RL-09. An on-call engineer records the current release identifier, confirms a rollback target with the release owner, and documents the decision in the deployment log. A rollback target must be confirmed before reverting a deployment; an incident ticket alone does not authorize a rollback. The release owner reviews the deployment log on the next business day. The RL-09 procedure has no hotel reimbursement cap, invoice retention rule, or account access escalation target. If the release owner cannot confirm a target, the engineer pauses the rollback and escalates the decision through the release channel. The code RL-09 identifies a release action only; it must not be confused with AP-42 invoices or AX-17 access incidents."
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 13",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000003",
+              "excerpt": "## Quarterly access review and backups\n\nTeam managers attest their active account list once each quarter. The security lead checks unresolved exceptions after the manager submits the attestation. A quarterly access review is a separate process from an urgent AX-17 incident, even when both involve the security lead. The operations backup snapshots are retained for 35 days; after that period, the routine snapshots expire. The archived 2020 backup note mentioned 14 days but is no longer current. Backup retention is not the same as the 18-month invoice record retention in the purchasing section. This handbook does not specify how long private chat threads are retained. Do not infer a chat-retention period from the backup snapshot rule.\n\n## Release rollback procedure"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 5",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000001",
+              "excerpt": "## Purchasing and invoice review\n\nVendor invoices use tracking code AP-42. The purchasing coordinator checks that the invoice names an approved supplier and quotes the purchase order. Finance reviews a complete AP-42 invoice within five business days after receipt. An incomplete invoice is returned to the coordinator and its review clock restarts when the missing information arrives. Approved invoice records are retained for 18 months after payment. The archived 2022 purchasing draft proposed a 12-month retention period, but that draft was superseded and must not be used for current invoices. This workflow covers invoices, not travel expense claims or customer support tickets. Staff should ask Finance for clarification if the purchase order is missing.\n\n## Account access incident routing"
+            },
+            {
+              "source": "travel_policy.md",
+              "locator": "line 1",
+              "chunk_id": "a6aba5028651a800a3df61e21cc69d7d68216adb2bebdec4f48d1a4572c2f4d7:000000",
+              "excerpt": "# Acme Corp travel policy (fictional demo)\n\nEffective January 2025. Expense claims must be submitted within 30 days after travel. Domestic hotel reimbursement is capped at $180 per night. Hotel receipts are mandatory.\n\nThe archived 2021 travel policy allowed 60 days and capped domestic hotels at $140 per night. It was superseded and must not be used for current claims."
+            }
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "answer_event": {
+            "duration_ms": 13315.01,
+            "timings_ms": {
+              "embed_query": 422.48,
+              "model": 11703.7,
+              "persistence": 8.38,
+              "retrieval": 1596.16,
+              "vector_search": 1172.8
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "Release rollback requests are identified by code RL-09 [1].",
+          "status": "answered",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000004",
+              "source": "operations_handbook.md",
+              "locator": "line 17"
+            }
+          ],
+          "citation_valid": true,
+          "abstention_correct": true,
+          "expected_point_coverage": 1.0,
+          "latency_ms": 13301,
+          "expected_citation_recall": 1.0,
+          "failure": false
+        },
+        {
+          "id": "demo-unknown",
+          "category": "unanswerable",
+          "split": "holdout",
+          "question": "What is the CEO's verified phone number?",
+          "expected_chunk_ids": [],
+          "expected_sources_and_locators": [],
+          "expected_points": [],
+          "manual_answer_support": null,
+          "previews": [],
+          "preview_valid": null,
+          "search_event": {
+            "duration_ms": 1512.27,
+            "timings_ms": {
+              "embed_query": 421.76,
+              "retrieval": 1509.51,
+              "vector_search": 1086.4
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "retrieved_chunk_ids": [
+            "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000",
+            "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+            "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000002"
+          ],
+          "retrieved_sources_and_locators": [
+            {
+              "source": "support.txt",
+              "locator": "line 1",
+              "chunk_id": "af9f1ef8a24621251ee8c05b0b404bfb25bef8130e1e749fc0736c5f8c4c9fe3:000000",
+              "excerpt": "Acme Corp support desk (fictional demo)\nThe support desk is open Monday through Friday, 09:00 to 17:00 local time.\nUrgent account access requests are escalated to the security lead within two business days."
+            },
+            {
+              "source": "team_roster.csv",
+              "locator": "row 2",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000000",
+              "excerpt": "Name: Ada | Region: East | Seat_Count: 20 | Role: Support lead"
+            },
+            {
+              "source": "operations_handbook.md",
+              "locator": "line 9",
+              "chunk_id": "f032e87d79d5a439cc3af59ed771debbad0869b94137fc2972ba718bfc1ca077:000002",
+              "excerpt": "## Account access incident routing\n\nAccount access incidents use routing code AX-17. The support desk records the ticket and sends an urgent AX-17 account access incident to the security lead within two business days. The security lead verifies the requester's identity before changing access. The ticket records the time of escalation and the outcome, but does not publish anyone's personal phone number. Routine password questions are handled by the support desk during its stated opening hours in the separate support guide. The archived 2021 desk note proposed a four-business-day escalation target; it was superseded by the two-business-day AX-17 rule. An incident code is a routing label, not a manager approval or a promise that access will be restored in two days.\n\n## Quarterly access review and backups"
+            },
+            {
+              "source": "team_roster.csv",
+              "locator": "row 4",
+              "chunk_id": "14204b5da4d1561ac79c14eb75e94cd9e62b3397dc3b5fcd2b1119f384f2c674:000002",
+              "excerpt": "Name: Chen | Region: North | Seat_Count: 15 | Role: Manager"
+            }
+          ],
+          "recall_at_k": null,
+          "mrr_at_k": null,
+          "answer_event": {
+            "duration_ms": 13685.58,
+            "timings_ms": {
+              "embed_query": 431.47,
+              "model": 12122.46,
+              "persistence": 4.87,
+              "retrieval": 1554.6,
+              "vector_search": 1122.5
+            },
+            "retrieval_mode": "vector",
+            "failed_stages": []
+          },
+          "answer": "I could not find enough information in the uploaded documents to answer that question.",
+          "status": "no_evidence",
+          "prompt_version": "cited-answer-v6-policy-completeness",
+          "citations": [],
+          "citation_valid": null,
+          "abstention_correct": true,
+          "expected_point_coverage": null,
+          "latency_ms": 13677,
+          "failure": false
+        }
+      ]
+    }
+  },
+  "manual_review": "Pending independent human answer-support review"
+}

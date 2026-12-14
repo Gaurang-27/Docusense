@@ -1,0 +1,7 @@
+DocuSense submission test check — 2026-12-13
+Environment: newly created .venv with requirements-dev.txt (Python 3.12.13)
+Command: .venv/bin/python -m pytest -q
+Result: 95 passed, 1 warning, 4.29 seconds
+Warning: third-party Starlette/AnyIO deprecation in the test client.
+Dependency check: .venv/bin/python -m pip check — No broken requirements found.
+Provider calls were replaced with fakes in the automated test suite.

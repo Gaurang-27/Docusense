@@ -1,0 +1,13 @@
+# DocuSense browser API and document pipeline.
+langchain==0.3.30
+langchain-core==0.3.86
+langchain-community==0.3.31
+google-genai==3.7.0
+langchain-groq==0.2.5
+pinecone==7.3.0
+pypdf==4.3.1
+python-dotenv==1.0.1
+fastapi==0.115.5
+uvicorn==0.32.1
+python-multipart==0.0.12
+cryptography==50.0.2

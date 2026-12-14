@@ -1,0 +1,14 @@
+{
+  "description": "Small manually reviewed claim-check examples; deterministic local validation, not a live-model quality score.",
+  "cases": [
+    {"id": "leave", "excerpt": "Full-time employees receive 20 days of paid annual leave.", "answer": "Full-time employees receive 20 days of paid annual leave [1].", "supported": true},
+    {"id": "leave_wrong_number", "excerpt": "Full-time employees receive 20 days of paid annual leave.", "answer": "Full-time employees receive 40 days of paid annual leave [1].", "supported": false},
+    {"id": "leave_no_citation", "excerpt": "Full-time employees receive 20 days of paid annual leave.", "answer": "Full-time employees receive 20 days of paid annual leave.", "supported": false},
+    {"id": "leave_invalid_citation", "excerpt": "Full-time employees receive 20 days of paid annual leave.", "answer": "Full-time employees receive 20 days of paid annual leave [9].", "supported": false},
+    {"id": "csv_row", "excerpt": "name: Ada | region: east | seats: 20", "answer": "Ada has 20 seats in the east region [1].", "supported": true},
+    {"id": "csv_other_row", "excerpt": "name: Ada | region: east | seats: 20", "answer": "Bo has 10 seats in the west region [1].", "supported": false},
+    {"id": "second_unsupported_sentence", "excerpt": "Passwords must be rotated every 90 days.", "answer": "Passwords must be rotated every 90 days [1]. Security audits happen every 30 days [1].", "supported": false},
+    {"id": "paragraph_uncited_sentence", "excerpt": "Passwords must be rotated every 90 days.", "answer": "Passwords must be rotated every 90 days [1]. Security audits happen annually.", "supported": false},
+    {"id": "negated_leave", "excerpt": "Full-time employees receive 20 days of paid annual leave.", "answer": "Full-time employees do not receive 20 days of paid annual leave [1].", "supported": false}
+  ]
+}

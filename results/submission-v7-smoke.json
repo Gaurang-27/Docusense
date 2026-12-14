@@ -1,0 +1,32 @@
+{
+  "index": "disposable-vectors",
+  "isolation": "temporary state and unique vector namespace",
+  "checks": {
+    "provider_probe": true,
+    "login": true,
+    "ui_page": true,
+    "upload_http": 201,
+    "publication": true,
+    "retrieval": true,
+    "answer_http": 200,
+    "answer_status": "answered",
+    "citation_preview": true,
+    "answer_mentions_allowance": true,
+    "cited_answer": true,
+    "unknown_http": 200,
+    "unknown_status": "no_evidence",
+    "unknown_abstention": true,
+    "insights": {
+      "answer_requests": 2,
+      "errors_5xx": 0,
+      "has_model_stage": true,
+      "has_retrieval_stage": true
+    },
+    "insights_counts": true
+  },
+  "cleanup": "completed",
+  "provider": "gemini",
+  "chat_model": "gemini-3.1-flash-lite",
+  "prompt_version": "cited-answer-v7-explicit-current-and-unknown",
+  "status": "passed"
+}

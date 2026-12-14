@@ -1,0 +1,5 @@
+Enterprise support has a Priority 1 first-response target of 15 minutes and a Priority 2 first-response target of 4 hours.
+
+Standard support hours are Monday through Friday, 09:00 to 18:00 UTC. Enterprise Priority 1 coverage is available around the clock.
+
+The disaster recovery objective is 4 hours for recovery time and 1 hour for recovery point. Disaster recovery exercises run quarterly.

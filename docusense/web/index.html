@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c3a">
+  <title>DocuSense · Knowledge workspace</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main id="signin" class="signin-shell">
+    <div class="signin-story">
+      <div class="brand-mark">D<span>◌</span></div>
+      <p class="eyebrow light">DOCUSENSE / KNOWLEDGE WORKSPACE</p>
+      <h1>Answers with<br><em>their evidence.</em></h1>
+      <p>Ask the documents your organization has published. Keep conversations private and follow every answer back to its source.</p>
+      <div class="story-footer">Built for a single organization</div>
+    </div>
+    <div class="signin-panel">
+      <div class="signin-card">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your workspace</h2>
+        <p class="muted">Use the account created by your administrator.</p>
+        <form id="login-form">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="username" required placeholder="you@company.com">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+          <button class="button primary wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <p id="login-error" class="inline-error" role="alert" hidden></p>
+        <p class="signin-note">Your session ends when this browser tab is refreshed or closed.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="/" aria-label="DocuSense home"><span class="brand-icon">D<span>◌</span></span><span>DocuSense<small>KNOWLEDGE WORKSPACE</small></span></a>
+        <p class="nav-caption">WORKSPACE</p>
+        <nav aria-label="Main navigation">
+          <button class="nav-button active" data-view="chat" type="button"><span aria-hidden="true">◇</span> Conversations</button>
+          <button class="nav-button" data-view="documents" type="button"><span aria-hidden="true">▤</span> Documents</button>
+          <button class="nav-button" data-view="insights" id="insights-nav" type="button" hidden><span aria-hidden="true">▥</span> Insights</button>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user"><span class="avatar" id="user-avatar">D</span><div><strong id="user-email"></strong><small id="user-role"></small></div></div>
+        <button type="button" class="signout" id="signout">Sign out <span aria-hidden="true">↗</span></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="mobile-menu" id="menu-toggle" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow" id="top-eyebrow">YOUR WORKSPACE</p><h2 id="top-title">Conversations</h2></div>
+        <span class="connection"><i aria-hidden="true"></i> Private workspace</span>
+      </header>
+
+      <section id="view-chat" class="view chat-view" aria-label="Conversations">
+        <div class="chat-rail">
+          <div class="rail-heading"><div><p class="eyebrow">YOUR THREADS</p><h3>Conversations</h3></div><button type="button" class="icon-button" id="new-chat" title="New chat" aria-label="New chat">＋</button></div>
+          <div id="chat-list" class="chat-list"></div>
+          <div class="rail-note">Only you can see your conversations. Sources are shared across the workspace.</div>
+        </div>
+        <div class="chat-pane">
+          <div class="chat-heading"><div><p class="eyebrow">CITED ANSWERS</p><h3 id="chat-title">New conversation</h3></div><div class="chat-actions"><button type="button" id="rename-chat" class="text-button" hidden>Rename</button><button type="button" id="delete-chat" class="text-button danger" hidden>Delete</button></div></div>
+          <div id="messages" class="messages" aria-live="polite"><div class="welcome"><span class="welcome-icon">✳</span><h3>Start with a question.</h3><p>Ask about a published document. Answers include evidence you can open and check.</p></div></div>
+          <div class="composer-wrap"><form id="message-form" class="composer"><label class="sr-only" for="question">Your question</label><textarea id="question" rows="2" maxlength="2000" placeholder="Ask your knowledge base…" required></textarea><button class="button primary send-button" id="send-button" type="submit">Ask <span aria-hidden="true">↗</span></button></form><small>Responses may be incomplete. Open the source excerpt before relying on an answer.</small></div>
+        </div>
+      </section>
+
+      <section id="view-documents" class="view page-view" aria-label="Documents" hidden>
+        <div class="page-heading"><div><p class="eyebrow">SHARED KNOWLEDGE</p><h2>Documents</h2><p class="muted">Search published information and inspect the exact passage behind a result.</p></div><span class="section-chip" id="document-count">0 documents</span></div>
+        <div class="card search-card"><form id="search-form" class="search-form"><label class="sr-only" for="search-query">Search documents</label><input id="search-query" maxlength="2000" placeholder="Search a policy, person, or rule…" required><button class="button primary" type="submit">Search</button></form><div id="search-results" class="search-results"></div></div>
+        <div id="upload-card" class="card upload-card" hidden><div><p class="eyebrow">ADMIN ONLY</p><h3>Publish a document</h3><p class="muted">PDF, TXT, MD, or CSV. New files become searchable after publication verification.</p></div><form id="upload-form" class="upload-form"><label class="file-field" for="upload-file">Choose a file <span>↗</span></label><input id="upload-file" type="file" accept=".pdf,.txt,.md,.csv" required><span id="selected-file" class="muted">No file selected</span><button type="submit" class="button primary" id="upload-button">Upload</button></form></div>
+        <div class="document-section"><div class="section-heading"><h3>Published files</h3><button type="button" class="text-button" id="refresh-docs">Refresh list</button></div><div id="document-list" class="document-list"></div></div>
+      </section>
+
+      <section id="view-insights" class="view page-view" aria-label="Insights" hidden>
+        <div class="page-heading"><div><p class="eyebrow">ADMIN / OBSERVABILITY</p><h2>Workspace insights</h2><p class="muted">Content-free request telemetry from this single deployment.</p></div><div class="insight-controls"><label for="insight-window" class="sr-only">Time window</label><select id="insight-window"><option value="1">Last 24 hours</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select><button type="button" class="button outline" id="refresh-insights">Refresh</button></div></div>
+        <div id="insight-content"><div class="empty-state">Choose Insights to load metrics.</div></div>
+        <p class="insight-footnote">Only API activity is stored. Answer latency is measured at the HTTP boundary and may include model pacing or repair calls. A valid citation is not proof of answer support.</p>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="preview-dialog" class="preview-dialog"><div class="dialog-head"><div><p class="eyebrow">VERIFIED SOURCE</p><h3 id="preview-title">Source excerpt</h3></div><button type="button" class="icon-button" id="close-preview" aria-label="Close source preview">×</button></div><p id="preview-meta" class="muted"></p><pre id="preview-text"></pre></dialog>
+</body>
+</html>

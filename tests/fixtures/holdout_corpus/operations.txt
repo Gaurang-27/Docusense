@@ -1,0 +1,7 @@
+Northstar Lab operations notes (fictional). Effective 1 September 2026.
+
+For a freezer alarm, record incident FR-73 and call the on-duty facilities technician within 15 minutes of the alert. The technician acknowledges the ticket within 30 minutes. The archived 2022 operations draft permitted a 60-minute first call; it was superseded. These are response targets, not freezer repair guarantees.
+
+The service desk is open Tuesday through Saturday, 08:30 to 16:30 local time. After-hours freezer alarms still go to the on-duty facilities technician; the service desk schedule does not delay FR-73 escalation. The desk does not publish the technician's personal phone number.
+
+Approved calibration records are stored for 27 months after sign-off. Unapproved draft readings are excluded from the retention rule. The record period does not apply to access badge logs or chat transcripts.

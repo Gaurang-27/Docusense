@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DOCUSENSE_STATE_DIR: /data
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - docusense_state:/data
+    restart: unless-stopped
+    init: true
+
+volumes:
+  docusense_state:
